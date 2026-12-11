@@ -58,7 +58,6 @@ def nees(res: SimResult, k: int) -> float:
 #               Perfect sensor (sanity check)
 ################################################################################
 
-
 class Test_perfect_sensor:
     R_FILTER = 1e-6 * np.eye(3)  # small but nonzero, so S stays invertible
 
