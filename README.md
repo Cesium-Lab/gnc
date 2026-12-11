@@ -51,3 +51,34 @@ Measurements (from sim) -> Navigation -> Guidance -> Control -> Actuator (to sim
 
  -->
 <!-- tree -I '__pycache__|*.pyc|.git|.venv' -->
+
+
+<!-- 
+
+**Small fixes (about an hour in total)**
+- [ ] **Make `Estimate` truly read-only:** use `setflags(write=False)` in `__post_init__`, drop the manual `.copy()` calls in `FlightComputer`, and change `test_returned_estimate_is_a_copy` to expect an error when writing.
+
+**Navigation: make it realistic, one change at a time**
+- [ ] **Range/az/el sensor:** add it to `csim` and give the flight computer an EKF update using your derived Jacobian. Test with Monte Carlo NEES, as for relative position.
+- [ ] **Range rate (Doppler):** an optional fourth measurement. It's the first H with non-zero velocity columns. Compare velocity convergence with and without it.
+- [ ] **Truth/filter mismatch:**
+  - true R larger than the filter's assumed R
+  - an unmodelled sensor bias
+  - NEES showing the filter becoming inconsistent, then tuning Q or R to fix it
+
+**Close the loop: guidance from the estimate**
+- [ ] **Commands from `step()`:** `FlightComputer.step(t, z)` returns a `Command` (HCW two-impulse, planned from the estimate). `csim` applies it.
+- [ ] **Bias test:** a constant position bias `b` should give a final miss of exactly `−Φrr(T) b`. This proves guidance acts only on the estimate.
+- [ ] **Actuator errors:** add burn magnitude and pointing errors on the `csim` side.
+- [ ] **Monte Carlo of docking:** the distributions of miss distance and Δv, perfect navigation against the filter. This is the headline result.
+
+**More realistic truth**
+- [ ] **Truth from `RpoTimeline`:** two-body plus J2 instead of HCW. Each step the sim converts the true states to RSW for the sensor.
+- [ ] **Nonlinear `_propagate` in the flight computer:** integrate the mean nonlinearly and integrate Φ from the variational equations, which means deriving A(x) for two-body plus J2. NASA Best Practices Ch. 3.
+- [ ] **Process noise:** exact discrete Q using Van Loan's method, once Q is non-zero.
+
+**Connect to mars-courier**
+- [ ] **Run the HCW terminal phase through the flight computer:** `run_rpo`'s terminal phase goes through `FlightComputer` instead of reading the truth.
+- [ ] **Report:** add a navigation section to the mars-courier README with error-vs-σ plots and the docking Monte Carlo.
+
+I'd start with the four small fixes, then "commands from `step()`" and the bias test. That closes the guidance–navigation loop with the simplest sensor, before adding sensor realism. -->
