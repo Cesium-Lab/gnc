@@ -4,7 +4,7 @@ A mini-capstone exploring navigation, spacecraft mission design, orbital mechani
 
 ## Featured projects
 
-- **[Voyager trajectory analysis](py-gnc/playgrounds/orbital/voyager.ipynb)** — Models Voyager 1 and 2 interplanetary transfers using Lambert solutions, numerical propagation, and planetary flyby geometry. Includes comparisons with JPL Horizons ephemerides and visualizations of the trajectories and gravity assists.
+- **[Voyager trajectory analysis](python/playgrounds/orbital/voyager.ipynb)** — Models Voyager 1 and 2 interplanetary transfers using Lambert solutions, numerical propagation, and planetary flyby geometry. Includes comparisons with JPL Horizons ephemerides and visualizations of the trajectories and gravity assists.
 - **[Mars Courier mission design](projects/mars-courier)** — A Earth-to-Mars mission plan linking launch-window selection, Earth escape, ground-station coverage, with Mars arrival as the next phase. Built around reusable trajectory, coordinate-transformation, and plotting tools.
   - [Interplanetary transfer](projects/mars-courier/interplanetary.ipynb): porkchop plots, launch-window constraints, and transfer selection.
   - [Earth departure](projects/mars-courier/departure.ipynb): hyperbolic escape geometry, propagation, and trajectory corrections.
@@ -13,7 +13,7 @@ A mini-capstone exploring navigation, spacecraft mission design, orbital mechani
 
 ## Code and validation
 
-[Cesium](py-gnc/cesium) contains reusable orbital mechanics, guidance, navigation, and coordinate-transformation code. [Tests](py-gnc/tests) include textbook reference cases, frame-transformation round trips, and geometric consistency checks. Analyses use NumPy, SciPy, Matplotlib, and Plotly.
+[cesium.gnc](python/src/cesium/gnc) contains reusable orbital mechanics, guidance, navigation, and coordinate-transformation code. [Tests](python/tests) include textbook reference cases, frame-transformation round trips, and geometric consistency checks. Analyses use NumPy, SciPy, Matplotlib, and Plotly.
 
 ## Submodules
 Initialize if a project is a submodule

@@ -1,7 +1,7 @@
 # Vallado 4e Algorithms
 
 Algorithm index for David A. Vallado, *Fundamentals of Astrodynamics and Applications*, 4th Edition.
-Pages are where each algorithm box appears. "cesium" lists the implementation in `py-gnc/cesium`, if any.
+Pages are where each algorithm box appears. "cesium" lists the implementation in `python/src/cesium/gnc` (or `core/python/src/cesium/core` for moved math), if any.
 
 Cite in docstrings as: `Vallado 4e, Algorithm N (NAME), p. X.`
 
