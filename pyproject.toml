@@ -5,8 +5,8 @@
 #     "sims", # TODO: change this later
 # ]
 include = [
-    "py-gnc/**/*.py",
-    "py-gnc/**/*.ipynb",
+    "python/**/*.py",
+    "python/**/*.ipynb",
     "projects/mars-courier/**/*.py",
     "projects/mars-courier/**/*.ipynb",
 ]

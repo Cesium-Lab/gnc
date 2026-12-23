@@ -1,0 +1,23 @@
+import numpy as np
+
+from cesium.gnc.physics import grav_accel
+from cesium.gnc.world import R_EARTH
+
+
+def test_normal_grav_edge_cases():
+    """Just to make sure the sim does not break with singularities"""
+    # r = 0
+    assert np.array_equal(grav_accel(np.zeros(3)), [0, 0, 0])
+
+    # r = inf
+    assert np.allclose(grav_accel(np.ones(3) * 1e12), [0, 0, 0])
+    assert np.allclose(grav_accel(np.ones(3) * np.inf), [0, 0, 0])
+
+    # mu = 0
+    assert np.array_equal(grav_accel(np.array([6800e3, 0, 0]), 0), [0, 0, 0])
+
+
+def test_normal_grav():
+    assert np.allclose(
+        grav_accel(np.array([R_EARTH, 0, 0])), [-9.80665, 0, 0], atol=1e-2
+    )

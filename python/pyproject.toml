@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cesium-gnc"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["numpy", "scipy", "pandas", "cesium-core"]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff==0.17.3",
+    "tqdm",
+    "ipykernel",
+    "plotly",
+    "kaleido>=1",
+    "juliandate",
+    "lamberthub",
+    "matplotlib",
+]
+
+[tool.setuptools.packages.find]
+# cesium.gnc lives in src/ (PEP 420: no cesium/__init__.py); csim stays at the
+# top level until it is consolidated into the csim repo.
+where = ["src", "."]
+include = ["cesium.gnc", "cesium.gnc.*", "csim", "csim.*"]
+namespaces = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -m 'not slow'"
+markers = [
+    "slow: long-running fixed-step integration tests",
+]
+
+[tool.ruff.lint]
+extend-select = ["I", "F403", "RUF022"]
+ignore = ["E741", "RUF013", "B008"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["cesium", "csim"]
