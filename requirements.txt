@@ -1,8 +1,0 @@
-matplotlib==3.11.2
-numpy==2.5.4
-pandas==3.1.0
-pytest==9.1.1
-ruff==0.15.20
-scipy==1.18.1
-tqdm
-nbformat>=4.2.0

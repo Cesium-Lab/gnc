@@ -22,10 +22,9 @@ dev = [
 ]
 
 [tool.setuptools.packages.find]
-# cesium.gnc lives in src/ (PEP 420: no cesium/__init__.py); csim stays at the
-# top level until it is consolidated into the csim repo.
-where = ["src", "."]
-include = ["cesium.gnc", "cesium.gnc.*", "csim", "csim.*"]
+# PEP 420: no cesium/__init__.py; cesium.gnc is this distribution's subtree.
+where = ["src"]
+include = ["cesium.gnc", "cesium.gnc.*"]
 namespaces = true
 
 [tool.pytest.ini_options]
@@ -40,4 +39,4 @@ extend-select = ["I", "F403", "RUF022"]
 ignore = ["E741", "RUF013", "B008"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["cesium", "csim"]
+known-first-party = ["cesium"]
